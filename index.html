@@ -1,1 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bom dia ☀️</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #ffe29f 0%, #ffa99f 50%, #ff719a 100%);
+    overflow: hidden;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    animation: aparecer 0.8s ease;
+}
+
+.sol {
+    font-size: 4rem;
+    display: inline-block;
+    animation: girar 12s linear infinite;
+}
+
+h1 {
+    margin: 10px 0 5px;
+    color: #d6336c;
+    font-size: 1.9rem;
+}
+
+.mensagem {
+    margin: 18px 0 25px;
+    min-height: 90px;
+    color: #4a4a4a;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+    background: #d6336c;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(214, 51, 108, 0.4);
+    transition: transform 0.2s;
+}
+button:active { transform: scale(0.95); }
+
+.coracao {
+    position: fixed;
+    bottom: -40px;
+    z-index: 1;
+    pointer-events: none;
+    animation: subir linear forwards;
+}
+
+@keyframes subir {
+    to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+}
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="sol">☀️</div>
+    <h1 id="titulo"></h1>
+    <p class="mensagem" id="mensagem">Toque no botão, tenho uma mensagem para você 💌</p>
+    <button onclick="novaMensagem()">Ver mensagem 💕</button>
+</div>
+
+<script>
+// ===== PERSONALIZE AQUI =====
+const NOME = "meu amor";   // troque pelo nome dela, ex: "Maria"
+
+const MENSAGENS = [
+    "Que o seu dia seja leve e cheio de coisas boas. Estou pensando em você desde que acordei. 💛",
+    "Acordar sabendo que você existe já deixa o meu dia melhor. Tenha um dia maravilhoso! 💕",
+    "Que seu dia comece tão lindo quanto você. Te amo muito! 🌷",
+    "Já tomou café? Então vai lá conquistar o mundo, que o seu fã número 1 está torcendo por você. ❤️",
+    "Você é a minha primeira lembrança de manhã e o meu melhor pensamento do dia. 🌻",
+    "Que hoje tudo dê certo para você. E se não der, eu estou aqui. 🤗"
+];
+
+let ultima = -1;
+
+function saudacao() {
+    const h = new Date().getHours();
+    if (h < 12) return "Bom dia";
+    if (h < 18) return "Boa tarde";
+    return "Boa noite";
+}
+
+function novaMensagem() {
+    let i;
+    do { i = Math.floor(Math.random() * MENSAGENS.length); } while (i === ultima);
+    ultima = i;
+    document.getElementById('mensagem').textContent = MENSAGENS[i];
+    chuvaDeCoracoes();
+}
+
+function chuvaDeCoracoes() {
+    const emojis = ["❤️", "💕", "💖", "💗", "🌷"];
+    for (let n = 0; n < 18; n++) {
+        const c = document.createElement('div');
+        c.className = 'coracao';
+        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.fontSize = (18 + Math.random() * 22) + 'px';
+        c.style.animationDuration = (3 + Math.random() * 3) + 's';
+        c.style.animationDelay = (Math.random() * 0.8) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 7000);
+    }
+}
+
+document.getElementById('titulo').textContent = `${saudacao()}, ${NOME}!`;
+</script>
+</body>
+</html>
